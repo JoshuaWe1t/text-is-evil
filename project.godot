@@ -20,6 +20,7 @@ GameManager="*res://core/autoload/GameManager.gd"
 TextGenerator="*res://core/autoload/TextGenerator.gd"
 EventBus="*res://core/autoload/EventBus.gd"
 CursorChange="*res://core/autoload/CursorChange.gd"
+GameConstant="*res://core/autoload/GameConstant.gd"
 
 [display]
 
