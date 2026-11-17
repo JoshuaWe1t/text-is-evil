@@ -102,6 +102,7 @@ func censor_next_char() -> void:
 				GameManager.add_reputation(1)
 				return
 				
+	EventBus.closed_editing.emit()
 	print("Все блоки текста на документе полностью отцензурированы!")
 
 
@@ -110,6 +111,7 @@ func rewrite_next_char() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("ui_cancel"):
+	if visible and event.is_action_pressed("PAUSE"):
 		hide()
+		EventBus.closed_editing.emit()
 		current_desk_item = null # Очищаем ссылку при закрытии
