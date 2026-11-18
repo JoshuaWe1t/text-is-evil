@@ -103,8 +103,19 @@ func censor_next_char() -> void:
 				_spawn_floating_text(get_global_mouse_position(), points_gained)
 				return
 				
-	EventBus.closed_editing.emit()
 	print("Все блоки текста на документе полностью отцензурированы!")
+	
+	# 1. Отправляем сигнал о готовности документа ПЕРЕД закрытием
+	EventBus.document_fully_censored.emit(item_id)
+	
+	# 2. Удаляем старый спрайт со стола
+	if current_desk_item != null:
+		current_desk_item.queue_free()
+		current_desk_item = null
+		
+	# 3. Закрываем текущий объект редактирования
+	EventBus.closed_editing.emit()
+	hide()
 
 
 func _spawn_floating_text(spawn_pos: Vector2, points: int) -> void:
