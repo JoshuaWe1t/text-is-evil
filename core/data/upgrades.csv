@@ -1,5 +1,5 @@
 id,display_name,category,base_cost,cost_mult,max_level,effect_type,target_id,effect_value,tick_rate_sec,req_expression,description, icon
-click_area,Размер стерки,click,10,1.15,25,add_stat,chars_per_click,1.0,0,true,Увеличивает количество стираемых символов за один клик (ЛКМ), res://icon.svg
+click_area,Объем цензуры,click,10,1.15,25,add_stat,chars_per_click,1.0,0,true,Увеличивает количество стираемых символов за один клик (ЛКМ), res://icon.svg
 char_weight,Вес символа,click,15,1.15,9999,add_click,reputation,1.0,0,true,Дает +1 очко репутации за каждый стертый символ, res://icon.svg
 trash_basket,Мусорное ведро,tool,3,1.0,1,unlock_feature,trash_basket_node,0.0,0,reputation >= 3,Позволяет удалять ненужные документы безвозвратно, res://icon.svg
 shredder,Шредер,tool,50,1.0,1,unlock_feature,shredder_node,5.0,20,reputation >= 50,"Уничтожает документы, давая 5 очков репутации за каждое использование", res://icon.svg
