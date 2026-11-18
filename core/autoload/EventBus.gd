@@ -16,3 +16,11 @@ signal closed_editing
 
 @warning_ignore("unused_signal")
 signal request_open_editor(item_id)
+
+
+# Объявляем сигнал, который будем отправлять при запросе на закрытие
+@warning_ignore("unused_signal")
+signal close_requested
+
+@warning_ignore("unused_signal")
+signal document_fully_censored(item_id: String)
