@@ -24,3 +24,7 @@ signal close_requested
 
 @warning_ignore("unused_signal")
 signal document_fully_censored(item_id: String)
+
+
+@warning_ignore("unused_signal")
+signal upgrade_bought(upgrade_id: String)
