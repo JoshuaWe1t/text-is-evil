@@ -2,6 +2,7 @@ extends Node
 
 # --- Данные игрока ---
 var reputation: int = 0
+var censor: int = 0
 var upgrades_levels: Dictionary = {}
 var stats: Dictionary = {
 	"total_chars_erased": 0,
@@ -9,23 +10,20 @@ var stats: Dictionary = {
 }
 
 
-# --- Базы данных (Листы Excel) ---
 var upgrades_db: Dictionary = {}
 var objects_db: Dictionary = {}
-var constants_db: Dictionary = {}
 
 
 func _ready() -> void:
 	# Загружаем все три листа
 	upgrades_db = load_csv_data("res://core/data/upgrades.csv")
 	objects_db = load_csv_data("res://core/data/items.csv")
-	constants_db = load_csv_data("res://core/data/global_consts.csv")
-	
+	print(upgrades_db)
 	# Инициализируем уровни всех улучшений нулями
 	for upgrade_id in upgrades_db.keys():
 		upgrades_levels[upgrade_id] = 0
 		
-	print("Баланс загружен. Улучшений: %d, Объектов: %d, Констант: %d" % [upgrades_db.size(), objects_db.size(), constants_db.size()])
+	print("Баланс загружен. Улучшений: %d, Объектов: %d" % [upgrades_db.size(), objects_db.size()])
 
 
 # --- Универсальный парсер CSV ---
