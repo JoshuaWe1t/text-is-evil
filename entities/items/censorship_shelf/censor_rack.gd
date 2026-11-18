@@ -14,24 +14,23 @@ func _ready() -> void:
 
 
 func _on_bulletin_shelf_pressed() -> void:
-	# В будущем здесь можно добавить проверку на кулдаун или улучшение стеллажа
 	print("bulletin")
 	EventBus.item_requested.emit("bulletin")
 
 
 func _on_decree_shelf_pressed() -> void:
-	# В будущем здесь можно добавить проверку на кулдаун или улучшение стеллажа
 	print("decree")
-	EventBus.item_requested.emit("decree")
+	if false:
+		EventBus.item_requested.emit("decree")
 
 
 func _on_newspaper_shelf_pressed() -> void:
-	# В будущем здесь можно добавить проверку на кулдаун или улучшение стеллажа
 	print("newspaper")
-	EventBus.item_requested.emit("newspaper")
+	if false:
+		EventBus.item_requested.emit("newspaper")
 
 
 func _on_book_shelf_pressed() -> void:
-	# В будущем здесь можно добавить проверку на кулдаун или улучшение стеллажа
 	print("book")
-	EventBus.item_requested.emit("book")
+	if false:
+		EventBus.item_requested.emit("book")
