@@ -1,11 +1,12 @@
 extends TextureRect
 
 var item_id: String = ""
-var is_done: int = 0 # Добавляем новую переменную
+var is_done: int = 0 
 var is_dragging: bool = false
 var drag_offset: Vector2 = Vector2.ZERO
 var start_click_pos: Vector2 = Vector2.ZERO
 
+@onready var area_2d: Area2D = $Area2D # Получаем ссылку на дочернюю Area2D
 
 func setup(id: String, done_flag: int = 0) -> void:
 	item_id = id
@@ -47,11 +48,16 @@ func _gui_input(event: InputEvent) -> void:
 			if global_position.distance_to(start_click_pos) < 5.0:
 				print("Click once")
 				
-				# Теперь используем вашу переменную is_done вместо метаданных
 				if is_done == 0:
 					EventBus.opened_for_editing.emit(item_id, self)
 				else:
 					print("Документ уже отцензурирован, открытие заблокировано.")
+			else:
+				# Если объект был перетащен и отпущен — проверяем, где он находится
+				for overlapping_area in area_2d.get_overlapping_areas():
+					if overlapping_area.is_in_group("trash_can"):
+						queue_free()
+						return # Завершаем выполнение, так как узел удален
 
 	elif event is InputEventMouseMotion and is_dragging:
 		global_position = get_global_mouse_position() - drag_offset
