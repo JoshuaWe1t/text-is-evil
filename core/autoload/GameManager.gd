@@ -92,6 +92,10 @@ func buy_upgrade(upgrade_id: String) -> bool:
 	if reputation >= cost and upgrades_levels[upgrade_id] < upgrades_db[upgrade_id]["max_level"]:
 		reputation -= cost
 		upgrades_levels[upgrade_id] += 1
+		
+		EventBus.reputation_changed.emit(reputation)
+		EventBus.upgrade_bought.emit(upgrade_id) # Новый сигнал
+		
 		return true
 		
 	return false
