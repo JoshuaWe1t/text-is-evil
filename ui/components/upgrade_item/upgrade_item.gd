@@ -12,7 +12,7 @@ var upgrade_id: String = ""
 
 func _ready():
 	buy_button.pressed.connect(_on_buy_pressed)
-	setup("click_area")
+
 
 # Метод для инициализации карточки данными из словаря
 func setup(id: String) -> void:
@@ -38,17 +38,17 @@ func update_ui() -> void:
 	var max_level = data["max_level"]
 	var cost = GameManager.get_upgrade_cost(upgrade_id)
 	
-	level_label.text = "Уровень: %d / %d" % [current_level, max_level]
-	
+	# Если улучшение куплено полностью — удаляем карточку из магазина
 	if current_level >= max_level:
-		cost_label.text = "Максимум!"
-		buy_button.text = "Куплено"
-		buy_button.disabled = true
-	else:
-		cost_label.text = "Цена: %d реп." % cost
-		buy_button.text = "Купить"
-		# Кнопка доступна только если хватает репутации
-		buy_button.disabled = GameManager.reputation < cost
+		queue_free()
+		return
+	
+	level_label.text = "Уровень: %d / %d" % [current_level, max_level]
+	cost_label.text = "Цена: %d реп." % cost
+	buy_button.text = "Купить"
+	
+	# Кнопка покупки недоступна, если у игрока не хватает очков репутации
+	buy_button.disabled = GameManager.reputation < cost
 
 
 func _on_buy_pressed() -> void:
