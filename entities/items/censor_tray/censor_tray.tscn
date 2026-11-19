@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://cjpwg5h6pp442"]
+
+[ext_resource type="Texture2D" uid="uid://c2c7sqg2bvwu3" path="res://entities/items/censor_tray/sprites/censor_tray.png" id="1_3k4bg"]
+
+[node name="CensorTray" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_3k4bg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(0, -109)
