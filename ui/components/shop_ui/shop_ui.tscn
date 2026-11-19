@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://nu8tgm6bsuxc" path="res://ui/components/shop_ui/shop_ui.gd" id="1_xjnrb"]
 
 [node name="ShopUI" type="Control"]
+z_index = 2
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -59,6 +60,7 @@ anchor_right = 1.0
 offset_left = -128.0
 offset_bottom = 128.0
 grow_horizontal = 0
+mouse_filter = 2
 alignment = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel/HBoxContainer"]
