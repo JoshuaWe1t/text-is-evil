@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://dxy1fnrvcakj8"]
+
+[ext_resource type="Texture2D" uid="uid://d2ygs00p5nxsc" path="res://entities/items/trash_can/sprites/trash_can.png" id="1_3oisf"]
+[ext_resource type="Script" uid="uid://ctl2nvgmxva74" path="res://entities/items/trash_can/trash_can.gd" id="2_w1tf1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w1tf1"]
+size = Vector2(158, 193)
+
+[node name="TrashCan" type="Area2D"]
+script = ExtResource("2_w1tf1")
+
+[node name="Area2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_3oisf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 5.5)
+shape = SubResource("RectangleShape2D_w1tf1")
