@@ -6,6 +6,8 @@ extends TextureRect
 @export var text_blocks: Array[RichTextLabel]
 @export var block_char_limits: Array[int]
 
+var _base_pos: Vector2
+var _shake_tween: Tween
 var original_texts: Array[String] = []
 var censor_indices: Array[int] = []
 
@@ -31,7 +33,8 @@ func _on_opened_for_editing(incoming_id: String, node: Node) -> void:
 		move_to_front()
 		
 		var screen_size = get_viewport_rect().size
-		global_position = (screen_size - size) / 2
+		_base_pos = (screen_size - size) / 2
+		global_position = _base_pos
 
 
 func _generate_new_content(node: Node) -> void:
@@ -76,33 +79,57 @@ func _on_gui_input(event: InputEvent) -> void:
 
 
 func censor_next_char() -> void:
+	# 1. Считываем уровни улучшений (если их нет в словаре, get вернет 0)
+	var chars_to_erase: int = 1 + GameManager.upgrades_levels.get("click_area", 0)
+	
+	var base_char_cost: int = GameConstant.constants_db.get("erase_char_cost", 1)
+	var char_cost: int = base_char_cost + GameManager.upgrades_levels.get("char_weight", 0)
+	
+	var total_erased_this_click: int = 0
+	var total_points_gained: int = 0
+	
 	for i in range(text_blocks.size()):
 		var og_text = original_texts[i]
 		var c_idx = censor_indices[i]
 		
-		if c_idx < og_text.length():
+		var erased_in_current_block: bool = false
+		
+		# Продолжаем стирать, пока не достигнем лимита клика или конца текущего блока
+		while total_erased_this_click < chars_to_erase and c_idx < og_text.length():
+			# Пропускаем невидимые символы (они не тратят лимит стирания)
 			while c_idx < og_text.length() and og_text[c_idx] in [" ", "\n"]:
 				c_idx += 1
 				
+			# Стираем значащий символ
 			if c_idx < og_text.length():
-				c_idx += 1 
-				censor_indices[i] = c_idx
+				c_idx += 1
+				total_erased_this_click += 1
+				total_points_gained += char_cost
+				erased_in_current_block = true
 				
-				var erased_part = og_text.substr(0, c_idx)
-				var visible_part = og_text.substr(c_idx)
+		# Если в этом блоке произошли изменения, обновляем его UI и метаданные
+		if erased_in_current_block:
+			censor_indices[i] = c_idx
+			
+			var erased_part = og_text.substr(0, c_idx)
+			var visible_part = og_text.substr(c_idx)
+			
+			text_blocks[i].text = "[color=transparent]" + erased_part + "[/color]" + visible_part
+			
+			if current_desk_item != null:
+				current_desk_item.set_meta("censor_indices", censor_indices.duplicate())
 				
-				text_blocks[i].text = "[color=transparent]" + erased_part + "[/color]" + visible_part
-				
-				if current_desk_item != null:
-					current_desk_item.set_meta("censor_indices", censor_indices.duplicate())
-				
-				var points_gained = GameConstant.constants_db.get("erase_char_cost", -1)
-				GameManager.add_reputation(points_gained)
-				
-				# Вызываем анимацию на месте клика
-				_spawn_floating_text(get_global_mouse_position(), points_gained)
-				return
-				
+		# Если исчерпали силу клика, прерываем проход по остальным блокам
+		if total_erased_this_click >= chars_to_erase:
+			break
+
+	# Если хоть один символ был стерт, выдаем награду
+	if total_erased_this_click > 0:
+		_shake()
+		GameManager.add_reputation(total_points_gained)
+		_spawn_floating_text(get_global_mouse_position(), total_points_gained)
+		return
+			
 	print("Все блоки текста на документе полностью отцензурированы!")
 	
 	# 1. Отправляем сигнал о готовности документа ПЕРЕД закрытием
@@ -152,3 +179,18 @@ func _input(event: InputEvent) -> void:
 		hide()
 		EventBus.closed_editing.emit()
 		current_desk_item = null
+
+
+func _shake() -> void:
+	# Если игрок кликает очень быстро, отменяем прошлую анимацию тряски
+	if _shake_tween and _shake_tween.is_valid():
+		_shake_tween.kill()
+		
+	_shake_tween = create_tween()
+	var intensity: float = 2.5 # Сила тряски в пикселях (можно менять)
+	var time_per_step: float = 0.03 # Скорость одного рывка
+	
+	# Делаем два быстрых рывка в случайные стороны и возвращаем в центр
+	_shake_tween.tween_property(self, "global_position", _base_pos + Vector2(randf_range(-intensity, intensity), randf_range(-intensity, intensity)), time_per_step)
+	_shake_tween.tween_property(self, "global_position", _base_pos + Vector2(randf_range(-intensity, intensity), randf_range(-intensity, intensity)), time_per_step)
+	_shake_tween.tween_property(self, "global_position", _base_pos, time_per_step)
