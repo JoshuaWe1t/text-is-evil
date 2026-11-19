@@ -1,13 +1,58 @@
 extends TextureRect
 
 @export var desk_item_scene: PackedScene 
+
 @onready var spawn_area = $SpawnArea
-@onready var done_area = $DoneArea # Добавляем ссылку на DoneArea
+@onready var done_area = $DoneArea
+@onready var censor_tray: Area2D = $Items/CensorTray
+@onready var trash_can: Area2D = $Items/TrashCan
+
+
+const TRASH_UPGRADE_ID = "trash_basket" 
+const CENSOR_TRAY_UPGRADE_ID = "censor_tray"
+
 
 func _ready() -> void:
-	# Подписываемся на запросы
 	EventBus.item_requested.connect(spawn_item_on_desk)
 	EventBus.document_fully_censored.connect(spawn_edited_item_on_desk)
+	
+	# Подписываемся на сигнал покупки
+	EventBus.upgrade_bought.connect(_on_upgrade_bought)
+	
+	# Проверяем состояние при загрузке сцены
+	update_trash_can_visibility()
+	update_censor_tray_visibility()
+
+
+func update_trash_can_visibility() -> void:
+	# Если уровень улучшения больше 0, значит оно куплено
+	if GameManager.upgrades_levels.get(TRASH_UPGRADE_ID, 0) > 0:
+		trash_can.show()
+		# Включаем отслеживание коллизий
+		trash_can.set_deferred("monitoring", true)
+	else:
+		trash_can.hide()
+		# Отключаем коллизии, чтобы невидимое ведро не удаляло предметы
+		trash_can.set_deferred("monitoring", false)
+
+
+func update_censor_tray_visibility() -> void:
+	# Если уровень улучшения больше 0, значит оно куплено
+	if GameManager.upgrades_levels.get(CENSOR_TRAY_UPGRADE_ID, 0) > 0:
+		censor_tray.show()
+		# Включаем отслеживание коллизий
+		censor_tray.set_deferred("monitoring", true)
+	else:
+		censor_tray.hide()
+		# Отключаем коллизии, чтобы невидимое ведро не удаляло предметы
+		censor_tray.set_deferred("monitoring", false)
+
+
+func _on_upgrade_bought(upgrade_id: String) -> void:
+	if upgrade_id == TRASH_UPGRADE_ID:
+		update_trash_can_visibility()
+	if upgrade_id == CENSOR_TRAY_UPGRADE_ID:
+		update_censor_tray_visibility()
 
 
 func spawn_item_on_desk(item_id: String) -> void:
