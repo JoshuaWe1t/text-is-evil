@@ -14,6 +14,4 @@ func _ready() -> void:
 
 
 func _on_reputation_changed(_points: int) -> void:
-	print("UI_POINTS: reputation was changed")
-	
 	reputation_points.text = "%d" % [GameManager.reputation]
