@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://d0qhdgm6f36kg"]
 
-[ext_resource type="Texture2D" uid="uid://4x3w8g4x60a7" path="res://ui/components/UpdatesJournal/journal.png" id="1_fecwl"]
-[ext_resource type="Script" uid="uid://usblh5orki6j" path="res://ui/components/UpdatesJournal/updates.gd" id="1_t31jx"]
+[ext_resource type="Texture2D" uid="uid://4x3w8g4x60a7" path="res://ui/components/updates_journal/journal.png" id="1_fecwl"]
+[ext_resource type="Script" uid="uid://usblh5orki6j" path="res://ui/components/updates_journal/updates.gd" id="1_t31jx"]
 
 [node name="Updates" type="Control"]
 layout_mode = 3
