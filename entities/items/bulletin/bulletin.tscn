@@ -11,7 +11,7 @@ texture = ExtResource("1_fc2xg")
 script = ExtResource("2_uflw4")
 item_id = "bulletin"
 text_blocks = [NodePath("Title"), NodePath("Article2"), NodePath("Article3")]
-block_char_limits = Array[int]([20, 75, 75])
+block_char_limits = Array[int]([20, 80, 80])
 metadata/_custom_type_script = "uid://c1yy0thghqxp2"
 
 [node name="Title" type="RichTextLabel" parent="."]
