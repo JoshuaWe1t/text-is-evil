@@ -1,6 +1,5 @@
 extends Control
 
-# Путь к сцене элемента списка, которую мы создали в Части 1
 const UPGRADE_ITEM_SCENE = preload("res://ui/components/upgrade_item/upgrade_item.tscn")
 
 @onready var items_container = $Panel/VBoxContainer/ScrollContainer/ItemsContainer
@@ -9,7 +8,7 @@ const UPGRADE_ITEM_SCENE = preload("res://ui/components/upgrade_item/upgrade_ite
 
 
 func _ready() -> void:
-	# Подписываемся на сигнал изменения репутации (вы используете EventBus)
+	# Подписываемся на сигнал изменения репутации
 	EventBus.reputation_changed.connect(_on_reputation_changed)
 	if close_button:
 		close_button.pressed.connect(_on_close_button_pressed)
@@ -28,12 +27,13 @@ func generate_shop_items() -> void:
 	# Проходимся по всем ключам в базе данных
 	for upgrade_id in GameManager.upgrades_db.keys():
 		var data = GameManager.upgrades_db[upgrade_id]
-		print(upgrade_id)
-		# --- Здесь можно добавить проверку на requirements (req_expression) ---
-		# Если вы хотите скрывать предметы, требования для которых не выполнены,
-		# логику проверки нужно добавить сюда перед инстанцированием.
-		# Временно создаем все элементы.
 		
+		# Проверяем уровень. Если он максимальный — пропускаем создание карточки
+		var current_level = GameManager.upgrades_levels.get(upgrade_id, 0)
+		var max_level = data["max_level"]
+		if current_level >= max_level:
+			continue
+			
 		var item_ui = UPGRADE_ITEM_SCENE.instantiate()
 		items_container.add_child(item_ui)
 		item_ui.setup(upgrade_id)
