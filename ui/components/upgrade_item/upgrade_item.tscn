@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://yht4k2ht1fy" path="res://icon.svg" id="2_5er02"]
 
 [node name="UpgradeItem" type="PanelContainer"]
-offset_right = 188.0
-offset_bottom = 85.0
+offset_right = 579.0
+offset_bottom = 137.0
 script = ExtResource("1_cp4ya")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
@@ -44,12 +44,12 @@ size_flags_horizontal = 3
 layout_mode = 2
 
 [node name="LevelLabel" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer2"]
-custom_minimum_size = Vector2(125, 0)
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "LZeve;"
 
 [node name="CostLabel" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer2"]
-custom_minimum_size = Vector2(125, 0)
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "cost"
 
