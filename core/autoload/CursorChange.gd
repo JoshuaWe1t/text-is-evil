@@ -1,23 +1,46 @@
 extends Node
 
-# Загружаем ресурс картинки
 var hand_cursor = preload("res://assets/textures/ui/cursor/cursor-hand.png")
 var eraser_cursor = preload("res://assets/textures/ui/cursor/mouse-1.png")
+var pencil_eraser_cursor = preload("res://assets/textures/ui/cursor/pencil-eraser.png")
+var pencil_grif_cursor = preload("res://assets/textures/ui/cursor/pencil-grif.png")
 
-func _ready():
-	EventBus.opened_for_editing.connect(set_eraser_cursor)
+func _ready() -> void:
+	EventBus.opened_for_editing.connect(_on_opened_for_editing)
 	EventBus.closed_editing.connect(set_hand_cursor)
-	# Меняем стандартный курсор (стрелку)
-	Input.set_custom_mouse_cursor(hand_cursor, Input.CURSOR_ARROW, Vector2(0, 0))
+	EventBus.edit_tool_mode_changed.connect(_on_edit_tool_mode_changed)
+	set_hand_cursor()
 
 
-func set_eraser_cursor(_item_id: String, _node: Node):
-	Input.set_custom_mouse_cursor(eraser_cursor, Input.CURSOR_ARROW, Vector2(0, 0))
+func _has_pencil() -> bool:
+	return GameManager.upgrades_levels.get("pencil", 0) > 0
+
+
+func _on_opened_for_editing(_item_id: String, _node: Node) -> void:
+	if _has_pencil():
+		# По умолчанию при открытии ставим сторону с ластиком
+		_set_cursor(pencil_eraser_cursor)
+	else:
+		_set_cursor(eraser_cursor)
+
+
+func _on_edit_tool_mode_changed(mode: String) -> void:
+	if not _has_pencil():
+		return
+		
+	if mode == "erase":
+		_set_cursor(pencil_eraser_cursor)
+	elif mode == "rewrite":
+		_set_cursor(pencil_grif_cursor)
 
 
 func set_hand_cursor() -> void:
-	Input.set_custom_mouse_cursor(hand_cursor, Input.CURSOR_ARROW, Vector2(0, 0))
+	_set_cursor(hand_cursor)
 
-func reset_cursor():
-	# Чтобы вернуть системный курсор ОС, передайте null
+
+func _set_cursor(texture: Texture2D, hotspot: Vector2 = Vector2.ZERO) -> void:
+	Input.set_custom_mouse_cursor(texture, Input.CURSOR_ARROW, hotspot)
+
+
+func reset_cursor() -> void:
 	Input.set_custom_mouse_cursor(null)
