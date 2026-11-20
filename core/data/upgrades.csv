@@ -8,7 +8,7 @@ book_newspaper_shelf,Полка с книгами,tool,4700,1.0,1,unlock_feature
 shredder,Шредер,tool,50,1.0,1,unlock_feature,shredder_node,5.0,20,reputation >= 50,"Уничтожает документы, давая 5 очков репутации за каждое использование",res://icon.svg,depence
 shredder_speed,Мотор шредера,upgrade,100,1.25,5,reduce_stat,shredder_tick_rate,1.0,0,shredder_unlocked,Уменьшает время переработки документа в шредере на 1 секунду,res://icon.svg,depence
 shredder_yield,Качество резки,multiplier,150,1.2,10,add_multiplier,shredder_income,0.1,0,shredder_unlocked,Увеличивает количество репутации от шредера на 10% (0.1),res://icon.svg,depence
-typewriter,Печатная машинка,passive,250,1.1.0,1,add_passive,reputation,5.0,3,reputation >= 250,Автоматически генерирует 1 очко репутации каждые 15 секунд,res://icon.svg,depence
+typewriter,Печатная машинка,passive,250,1.0,1,add_passive,reputation,5.0,3,reputation >= 250,Автоматически генерирует 1 очко репутации каждые 15 секунд,res://icon.svg,depence
 typewriter_speed,Смазка механизмов,upgrade,300,1.25,5,reduce_stat,typewriter_tick_rate,2.0,0,typewriter_unlocked,Уменьшает цикл печатной машинки на 2 секунды,res://icon.svg,depence
 typewriter_yield,Хорошие чернила,multiplier,350,1.15,10,add_multiplier,typewriter_income,0.05,0,typewriter_unlocked,Увеличивает базовый доход печатной машинки на 5% (0.05),res://icon.svg,depence
 printing_press,Типографский пресс,passive,1500,1.15,9999,add_passive,reputation,5.0,20,reputation >= 1000,"Мощный станок, дает сразу 5 очков, но цикл занимает 20 секунд",res://icon.svg,none
