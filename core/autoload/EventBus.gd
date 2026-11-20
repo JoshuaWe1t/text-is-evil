@@ -28,3 +28,7 @@ signal document_fully_censored(item_id: String)
 
 @warning_ignore("unused_signal")
 signal upgrade_bought(upgrade_id: String)
+
+
+@warning_ignore("unused_signal")
+signal edit_tool_mode_changed(mode: String) # "erase" или "rewrite"
