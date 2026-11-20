@@ -65,6 +65,7 @@ func _try_take_item(item_name: String, cost_key: String) -> void:
 	
 	if GameManager.reputation >= cost:
 		GameManager.reputation -= cost
+		EventBus.reputation_changed.emit(GameManager.reputation)
 		print("Взят объект: ", item_name, ". Списано: ", cost)
 		EventBus.item_requested.emit(item_name)
 	else:
