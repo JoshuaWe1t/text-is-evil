@@ -20,20 +20,20 @@ func _ready() -> void:
 
 
 func generate_shop_items() -> void:
-	# Очищаем контейнер на всякий случай
 	for child in items_container.get_children():
 		child.queue_free()
 		
-	# Проходимся по всем ключам в базе данных
 	for upgrade_id in GameManager.upgrades_db.keys():
 		var data = GameManager.upgrades_db[upgrade_id]
 		
-		# Проверяем уровень. Если он максимальный — пропускаем создание карточки
+		# Пропускаем полностью купленные и скрытые навсегда улучшения
 		var current_level = GameManager.upgrades_levels.get(upgrade_id, 0)
 		var max_level = data["max_level"]
-		if current_level >= max_level:
+		var vis_mode = str(data.get("visibility", "always")).strip_edges().to_lower()
+		
+		if current_level >= max_level or vis_mode == "none":
 			continue
-			
+		
 		var item_ui = UPGRADE_ITEM_SCENE.instantiate()
 		items_container.add_child(item_ui)
 		item_ui.setup(upgrade_id)
