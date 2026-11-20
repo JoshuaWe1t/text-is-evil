@@ -29,25 +29,28 @@ func setup(id: String) -> void:
 	update_ui()
 
 
-# Обновление состояния (цены, уровня, доступности кнопки)
 func update_ui() -> void:
 	if upgrade_id == "": return
 	
 	var data = GameManager.upgrades_db[upgrade_id]
 	var current_level = GameManager.upgrades_levels.get(upgrade_id, 0)
 	var max_level = data["max_level"]
-	var cost = GameManager.get_upgrade_cost(upgrade_id)
 	
 	# Если улучшение куплено полностью — удаляем карточку из магазина
 	if current_level >= max_level:
 		queue_free()
 		return
 	
+	# Управляем видимостью карточки по полю visibility и req_expression
+	visible = GameManager.is_upgrade_visible(upgrade_id)
+	if not visible:
+		return
+	
+	var cost = GameManager.get_upgrade_cost(upgrade_id)
 	level_label.text = "Уровень: %d / %d" % [current_level, max_level]
-	cost_label.text = "Цена: %d реп." % cost
+	cost_label.text = "Цена: %s реп." % NumberFormatter.format(cost)
 	buy_button.text = "Купить"
 	
-	# Кнопка покупки недоступна, если у игрока не хватает очков репутации
 	buy_button.disabled = GameManager.reputation < cost
 
 
