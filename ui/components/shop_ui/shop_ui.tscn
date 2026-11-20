@@ -72,7 +72,8 @@ theme_override_constants/margin_right = 12
 layout_mode = 2
 
 [node name="CloseButton" type="Button" parent="Panel/HBoxContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(30, 25)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.86699444, 0.88297033, 0.83491856, 1)
 theme_override_font_sizes/font_size = 18
-text = "  X  "
+text = " X "
