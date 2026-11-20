@@ -19,11 +19,31 @@ func _ready() -> void:
 
 
 func update_shelves_state() -> void:
-	bulletin_shelf.visible = true 
+	# Базовая полка всегда открыта
+	_configure_shelf(bulletin_shelf, true, "bulletin_cost")
 	
-	decree_shelf.visible = GameManager.upgrades_levels.get("decree_shelf", 0) > 0
-	newspaper_shelf.visible = GameManager.upgrades_levels.get("newspaper_shelf", 0) > 0
-	book_shelf.visible = GameManager.upgrades_levels.get("book_newspaper_shelf", 0) > 0
+	# Остальные полки открываются после покупки улучшений
+	var has_decree = GameManager.upgrades_levels.get("decree_shelf", 0) > 0
+	var has_newspaper = GameManager.upgrades_levels.get("newspaper_shelf", 0) > 0
+	var has_book = GameManager.upgrades_levels.get("book_newspaper_shelf", 0) > 0
+	
+	_configure_shelf(decree_shelf, has_decree, "decree_cost")
+	_configure_shelf(newspaper_shelf, has_newspaper, "newspaper_cost")
+	_configure_shelf(book_shelf, has_book, "book_cost")
+
+
+func _configure_shelf(shelf: TextureButton, is_unlocked: bool, cost_key: String) -> void:
+	shelf.visible = true
+	shelf.disabled = not is_unlocked
+	
+	if is_unlocked:
+		# Если ключа нет или значение равно 0, всё равно отобразится "Цена: 0"
+		var cost: int = GameConstant.constants_db.get(cost_key, 0)
+		shelf.tooltip_text = "Цена: %d" % cost
+		shelf.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	else:
+		shelf.tooltip_text = "Недоступно"
+		shelf.mouse_default_cursor_shape = Control.CURSOR_FORBIDDEN
 
 
 func update_shelves_sprite() -> void:	
@@ -45,7 +65,6 @@ func _try_take_item(item_name: String, cost_key: String) -> void:
 	
 	if GameManager.reputation >= cost:
 		GameManager.reputation -= cost
-		EventBus.reputation_changed.emit(GameManager.reputation)
 		print("Взят объект: ", item_name, ". Списано: ", cost)
 		EventBus.item_requested.emit(item_name)
 	else:
