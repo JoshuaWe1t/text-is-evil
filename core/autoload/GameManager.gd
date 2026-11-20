@@ -4,12 +4,6 @@ extends Node
 var reputation: int = 0
 var censor: int = 0
 var upgrades_levels: Dictionary = {}
-var stats: Dictionary = {
-	"total_chars_erased": 0,
-	"total_documents_processed": 0
-}
-
-
 var upgrades_db: Dictionary = {}
 var objects_db: Dictionary = {}
 
@@ -99,3 +93,53 @@ func buy_upgrade(upgrade_id: String) -> bool:
 		return true
 		
 	return false
+
+func is_upgrade_visible(upgrade_id: String) -> bool:
+	var data = upgrades_db.get(upgrade_id)
+	if data == null:
+		return false
+		
+	var current_level: int = upgrades_levels.get(upgrade_id, 0)
+	if current_level >= data["max_level"]:
+		return false
+		
+	var vis_mode: String = str(data.get("visibility", "always")).strip_edges().to_lower()
+	
+	match vis_mode:
+		"always":
+			return true
+		"none":
+			return false
+		"depence":
+			var expr_str: String = str(data.get("req_expression", "true")).strip_edges()
+			return _evaluate_req_expression(expr_str)
+		_:
+			return false
+
+
+func _evaluate_req_expression(expr_str: String) -> bool:
+	if expr_str.is_empty() or expr_str == "true":
+		return true
+	if expr_str == "false":
+		return false
+		
+	var expression = Expression.new()
+	var input_names: PackedStringArray = ["reputation"]
+	var input_values: Array = [reputation]
+	
+	# Динамически добавляем флаги <id>_unlocked для всех улучшений из базы
+	for id in upgrades_db.keys():
+		input_names.append(id + "_unlocked")
+		input_values.append(upgrades_levels.get(id, 0) > 0)
+		
+	var parse_err = expression.parse(expr_str, input_names)
+	if parse_err != OK:
+		push_error("Ошибка парсинга req_expression '%s': %s" % [expr_str, expression.get_error_text()])
+		return false
+		
+	var result = expression.execute(input_values, null, false)
+	if expression.has_execute_failed():
+		push_error("Ошибка выполнения req_expression '%s'" % expr_str)
+		return false
+		
+	return bool(result)
