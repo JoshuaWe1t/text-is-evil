@@ -1,9 +1,73 @@
-[gd_scene load_steps=3 format=3 uid="uid://bsr4jgvk0lfqg"]
+[gd_scene load_steps=9 format=3 uid="uid://bsr4jgvk0lfqg"]
 
 [ext_resource type="Script" uid="uid://nu8tgm6bsuxc" path="res://ui/components/shop_ui/shop_ui.gd" id="1_xjnrb"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xjnrb"]
-bg_color = Color(0.28842762, 0.6596949, 0.73427945, 0.48235294)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.13, 0.12, 0.12, 0.96)
+border_width_left = 3
+border_color = Color(0.05, 0.05, 0.05, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab_normal"]
+bg_color = Color(0.2, 0.19, 0.18, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab_pressed"]
+bg_color = Color(0.36, 0.26, 0.19, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.83, 0.77, 0.62, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab_hover"]
+bg_color = Color(0.27, 0.25, 0.23, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_close_normal"]
+bg_color = Color(0.22, 0.2, 0.19, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_close_hover"]
+bg_color = Color(0.49, 0.17, 0.17, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [node name="ShopUI" type="Control"]
 z_index = 2
@@ -23,15 +87,20 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_xjnrb")
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 12
 
 [node name="TopBar" type="HBoxContainer" parent="Panel/VBoxContainer"]
 layout_mode = 2
@@ -39,8 +108,9 @@ alignment = 1
 
 [node name="Title" type="Label" parent="Panel/VBoxContainer/TopBar"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
 theme_override_font_sizes/font_size = 24
-text = "Upgrades Menu"
+text = "SHOP_TITLE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -49,20 +119,78 @@ visible = false
 layout_mode = 2
 text = "replab"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Panel/VBoxContainer"]
+[node name="TabBar" type="HBoxContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="UpgradesTabButton" type="Button" parent="Panel/VBoxContainer/TabBar"]
+custom_minimum_size = Vector2(150, 34)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.74, 0.7, 1)
+theme_override_colors/font_pressed_color = Color(0.96, 0.93, 0.86, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tab_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tab_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+toggle_mode = true
+button_pressed = true
+text = "SHOP_TAB_UPGRADES"
+
+[node name="ItemsTabButton" type="Button" parent="Panel/VBoxContainer/TabBar"]
+custom_minimum_size = Vector2(150, 34)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.74, 0.7, 1)
+theme_override_colors/font_pressed_color = Color(0.96, 0.93, 0.86, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tab_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tab_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+toggle_mode = true
+text = "SHOP_TAB_ITEMS"
+
+[node name="UpgradesScroll" type="ScrollContainer" parent="Panel/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
-[node name="ItemsContainer" type="VBoxContainer" parent="Panel/VBoxContainer/ScrollContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/VBoxContainer/UpgradesScroll"]
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="UpgradesContainer" type="VBoxContainer" parent="Panel/VBoxContainer/UpgradesScroll/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ItemsScroll" type="ScrollContainer" parent="Panel/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/VBoxContainer/ItemsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="ItemsContainer" type="VBoxContainer" parent="Panel/VBoxContainer/ItemsScroll/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Panel"]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -128.0
-offset_bottom = 128.0
+offset_left = -64.0
+offset_bottom = 64.0
 grow_horizontal = 0
 mouse_filter = 2
 alignment = 2
@@ -76,8 +204,12 @@ theme_override_constants/margin_right = 12
 layout_mode = 2
 
 [node name="CloseButton" type="Button" parent="Panel/HBoxContainer/MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(30, 25)
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.86699444, 0.88297033, 0.83491856, 1)
-theme_override_font_sizes/font_size = 18
-text = " X "
+theme_override_colors/font_color = Color(0.92, 0.9, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_close_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_close_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_close_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "X"
