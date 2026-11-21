@@ -25,6 +25,8 @@ func _ready() -> void:
 func _on_opened_for_editing(incoming_id: String, node: Node) -> void:
 	if incoming_id == item_id:
 		current_desk_item = node
+		if "is_being_edited" in current_desk_item:
+			current_desk_item.is_being_edited = true
 		
 		if not node.has_meta("is_initialized"):
 			_generate_new_content(node)
@@ -148,6 +150,9 @@ func _process_next_chars(is_rewrite: bool) -> void:
 			break
 
 	if total_processed_this_click > 0:
+		if is_rewrite and current_desk_item != null and current_desk_item.has_method("mark_as_rewritten"):
+			current_desk_item.mark_as_rewritten()
+			
 		_shake()
 		GameManager.add_reputation(total_points_gained)
 		_spawn_floating_text(get_global_mouse_position(), total_points_gained)
@@ -193,7 +198,12 @@ func _input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("PAUSE"):
 		hide()
 		EventBus.closed_editing.emit()
-		current_desk_item = null
+		if current_desk_item != null:
+			if "is_being_edited" in current_desk_item:
+				current_desk_item.is_being_edited = false
+			if current_desk_item.has_method("can_be_collected_by_tray") and current_desk_item.can_be_collected_by_tray():
+				EventBus.item_edited.emit(current_desk_item)
+			current_desk_item = null
 
 
 func _shake() -> void:
