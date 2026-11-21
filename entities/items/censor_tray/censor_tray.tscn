@@ -1,13 +1,20 @@
-[gd_scene load_steps=2 format=3 uid="uid://cjpwg5h6pp442"]
+[gd_scene load_steps=4 format=3 uid="uid://cjpwg5h6pp442"]
 
 [ext_resource type="Texture2D" uid="uid://c2c7sqg2bvwu3" path="res://entities/items/censor_tray/sprites/censor_tray.png" id="1_3k4bg"]
+[ext_resource type="Script" uid="uid://dosiwyc63xoye" path="res://entities/items/censor_tray/censor_tray.gd" id="1_7ablj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3k4bg"]
+size = Vector2(67, 66)
 
 [node name="CensorTray" type="Area2D"]
+script = ExtResource("1_7ablj")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_3k4bg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2.5, -131)
+shape = SubResource("RectangleShape2D_3k4bg")
 
 [node name="Marker2D" type="Marker2D" parent="."]
-position = Vector2(0, -109)
+position = Vector2(0, -132)

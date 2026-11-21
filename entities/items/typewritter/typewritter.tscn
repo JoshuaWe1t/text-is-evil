@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dtsvcfnvtagvt"]
+
+[ext_resource type="Script" uid="uid://b4q6a2oau3h5" path="res://entities/items/typewritter/typewritter.gd" id="1_68xo6"]
+[ext_resource type="Texture2D" uid="uid://2oo41tpqp57l" path="res://entities/items/typewritter/sprites/typewritter.png" id="1_bpvu3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_68xo6"]
+size = Vector2(182.5, 79.5)
+
+[node name="Typewritter" type="Area2D"]
+script = ExtResource("1_68xo6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(4, -85)
+texture = ExtResource("1_bpvu3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.75, -129.75)
+shape = SubResource("RectangleShape2D_68xo6")
