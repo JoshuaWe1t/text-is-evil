@@ -1,5 +1,10 @@
 extends PanelContainer
 
+const ITEM_CATEGORIES: Array[String] = ["tool", "passive"]
+
+@export var upgrade_bg_color: Color = Color(0.32, 0.58, 0.85) # Светло-синий
+@export var item_bg_color: Color = Color(0.12, 0.22, 0.38)    # Темно-синий
+
 var upgrade_id: String = ""
 
 @onready var icon: TextureRect = $MarginContainer/HBoxContainer/Icon
@@ -26,7 +31,28 @@ func setup(id: String) -> void:
 	# Настройка переноса текста для описания, чтобы UI не ломался
 	desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	
+	_apply_background(str(data.get("category", "")).strip_edges().to_lower())
+	
 	update_ui()
+
+
+func _apply_background(category: String) -> void:
+	var base_style := get_theme_stylebox("panel")
+	var style: StyleBoxFlat
+	
+	if base_style is StyleBoxFlat:
+		# Дублируем ресурс, чтобы изменение цвета не затронуло все карточки сразу
+		style = base_style.duplicate()
+	else:
+		style = StyleBoxFlat.new()
+		style.set_corner_radius_all(6)
+	
+	if category in ITEM_CATEGORIES:
+		style.bg_color = item_bg_color
+	else:
+		style.bg_color = upgrade_bg_color
+		
+	add_theme_stylebox_override("panel", style)
 
 
 func update_ui() -> void:
