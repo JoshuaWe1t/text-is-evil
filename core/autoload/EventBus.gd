@@ -32,3 +32,6 @@ signal upgrade_bought(upgrade_id: String)
 
 @warning_ignore("unused_signal")
 signal edit_tool_mode_changed(mode: String) # "erase" или "rewrite"
+
+@warning_ignore("unused_signal")
+signal item_edited(item_node: Node)
