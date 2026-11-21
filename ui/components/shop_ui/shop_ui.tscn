@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://bsr4jgvk0lfqg"]
+[gd_scene load_steps=3 format=3 uid="uid://bsr4jgvk0lfqg"]
 
 [ext_resource type="Script" uid="uid://nu8tgm6bsuxc" path="res://ui/components/shop_ui/shop_ui.gd" id="1_xjnrb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xjnrb"]
+bg_color = Color(0.28842762, 0.6596949, 0.73427945, 0.48235294)
 
 [node name="ShopUI" type="Control"]
 z_index = 2
@@ -20,6 +23,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xjnrb")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
 layout_mode = 1
