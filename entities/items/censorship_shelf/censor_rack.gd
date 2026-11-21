@@ -32,17 +32,21 @@ func update_shelves_state() -> void:
 	_configure_shelf(book_shelf, has_book, "book_cost")
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		update_shelves_state()
+
+
 func _configure_shelf(shelf: TextureButton, is_unlocked: bool, cost_key: String) -> void:
 	shelf.visible = true
 	shelf.disabled = not is_unlocked
 	
 	if is_unlocked:
-		# Если ключа нет или значение равно 0, всё равно отобразится "Цена: 0"
 		var cost: int = GameConstant.constants_db.get(cost_key, 0)
-		shelf.tooltip_text = "Цена: %d" % cost
+		shelf.tooltip_text = tr("RACK_PRICE") % cost
 		shelf.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	else:
-		shelf.tooltip_text = "Недоступно"
+		shelf.tooltip_text = tr("RACK_UNAVAILABLE")
 		shelf.mouse_default_cursor_shape = Control.CURSOR_FORBIDDEN
 
 
