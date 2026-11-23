@@ -5,13 +5,15 @@
 
 [node name="Bulletin" type="TextureRect" node_paths=PackedStringArray("text_blocks")]
 z_index = 3
-offset_right = 550.0
-offset_bottom = 450.0
+offset_left = -23.0
+offset_top = -1.0
+offset_right = 527.0
+offset_bottom = 449.0
 texture = ExtResource("1_fc2xg")
 script = ExtResource("2_uflw4")
 item_id = "bulletin"
-text_blocks = [NodePath("Title"), NodePath("Article2"), NodePath("Article3")]
-block_char_limits = Array[int]([20, 80, 80])
+text_blocks = [NodePath("Title"), NodePath("Article2")]
+block_char_limits = Array[int]([20, 85])
 metadata/_custom_type_script = "uid://c1yy0thghqxp2"
 
 [node name="Title" type="RichTextLabel" parent="."]
@@ -30,27 +32,13 @@ vertical_alignment = 1
 
 [node name="Article2" type="RichTextLabel" parent="."]
 layout_mode = 0
-offset_left = 157.0
+offset_left = 135.0
 offset_top = 116.0
-offset_right = 411.0
-offset_bottom = 294.0
+offset_right = 429.0
+offset_bottom = 393.0
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
-theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
 horizontal_alignment = 1
-
-[node name="Article3" type="RichTextLabel" parent="."]
-layout_mode = 0
-offset_left = 156.0
-offset_top = 250.0
-offset_right = 418.0
-offset_bottom = 398.0
-mouse_filter = 2
-theme_override_colors/default_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
-theme_override_font_sizes/normal_font_size = 20
-bbcode_enabled = true
-text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
-horizontal_alignment = 1
-vertical_alignment = 1
