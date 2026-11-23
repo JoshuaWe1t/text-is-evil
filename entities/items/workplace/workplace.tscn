@@ -38,5 +38,11 @@ position = Vector2(913, 124)
 [node name="TrashCan" parent="Items" instance=ExtResource("5_0bfd7")]
 position = Vector2(915, 194)
 
-[node name="Shredder" parent="Items" instance=ExtResource("6_0bfd7")]
+[node name="Shredder1" parent="Items" instance=ExtResource("6_0bfd7")]
 position = Vector2(721, 229)
+
+[node name="Shredder2" parent="Items" instance=ExtResource("6_0bfd7")]
+position = Vector2(721, 147)
+
+[node name="Shredder3" parent="Items" instance=ExtResource("6_0bfd7")]
+position = Vector2(721, 64)
