@@ -4,12 +4,16 @@ var hand_cursor = preload("res://assets/textures/ui/cursor/cursor-hand.png")
 var eraser_cursor = preload("res://assets/textures/ui/cursor/mouse-1.png")
 var pencil_eraser_cursor = preload("res://assets/textures/ui/cursor/pencil-eraser.png")
 var pencil_grif_cursor = preload("res://assets/textures/ui/cursor/pencil-grif.png")
+var hand_pick = preload("res://assets/textures/ui/cursor/cursors-hand-pick1.png")
+
 
 func _ready() -> void:
 	EventBus.opened_for_editing.connect(_on_opened_for_editing)
 	EventBus.closed_editing.connect(set_hand_cursor)
 	EventBus.edit_tool_mode_changed.connect(_on_edit_tool_mode_changed)
+	
 	set_hand_cursor()
+	Input.set_custom_mouse_cursor(hand_pick, Input.CURSOR_POINTING_HAND, Vector2.ZERO)
 
 
 func _has_pencil() -> bool:
@@ -32,6 +36,8 @@ func _on_edit_tool_mode_changed(mode: String) -> void:
 		_set_cursor(pencil_eraser_cursor)
 	elif mode == "rewrite":
 		_set_cursor(pencil_grif_cursor)
+	elif mode == "pick":
+		_set_cursor(hand_pick)
 
 
 func set_hand_cursor() -> void:
