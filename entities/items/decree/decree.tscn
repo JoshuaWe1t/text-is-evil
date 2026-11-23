@@ -10,7 +10,7 @@ texture = ExtResource("1_arslr")
 script = ExtResource("2_0m1ym")
 item_id = "decree"
 text_blocks = [NodePath("Title"), NodePath("Article")]
-block_char_limits = Array[int]([15, 150])
+block_char_limits = Array[int]([15, 200])
 metadata/_custom_type_script = "uid://c1yy0thghqxp2"
 
 [node name="Title" type="RichTextLabel" parent="."]
@@ -32,7 +32,7 @@ layout_mode = 0
 offset_left = 162.0
 offset_top = 115.0
 offset_right = 384.0
-offset_bottom = 291.0
+offset_bottom = 313.0
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
 theme_override_font_sizes/normal_font_size = 16
