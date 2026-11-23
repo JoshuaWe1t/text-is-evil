@@ -6,7 +6,7 @@ ITEM_BOOK_NAME,Книга,Book
 UPG_CLICK_AREA_NAME,Объем цензуры,Censorship Area
 UPG_CLICK_AREA_DESC,Увеличивает количество стираемых символов за один клик (ЛКМ),Increases the number of characters erased per click (LMB)
 UPG_CHAR_WEIGHT_NAME,Вес символа,Character Weight
-UPG_CHAR_WEIGHT_DESC,Дает +1 очко репутации за каждый стертый символ,Grants +1 reputation point for each erased character
+UPG_CHAR_WEIGHT_DESC,Дает очки репутации за каждый стертый символ,Grants reputation points for each erased character
 UPG_TRASH_BASKET_NAME,Мусорное ведро,Trash Bin
 UPG_TRASH_BASKET_DESC,Позволяет удалять ненужные документы безвозвратно,Allows you to permanently discard unwanted documents
 UPG_DECREE_SHELF_NAME,Полка с указами,Decree Shelf
@@ -20,13 +20,13 @@ UPG_SHREDDER_DESC,"Уничтожает документы, давая очки 
 UPG_SHREDDER_SPEED_NAME,Мотор шредера,Shredder Motor
 UPG_SHREDDER_SPEED_DESC,Уменьшает время переработки документа в шредере на 1 секунду,Reduces document shredding time by 1 second
 UPG_SHREDDER_YIELD_NAME,Качество резки,Cutting Quality
-UPG_SHREDDER_YIELD_DESC,Увеличивает количество репутации от шредера на 10% (0.1),Increases reputation gained from the shredder by 10% (0.1)
+UPG_SHREDDER_YIELD_DESC,Увеличивает количество репутации от шредера на 25%,Increases reputation gained from the shredder by 25%
 UPG_TYPEWRITER_NAME,Печатная машинка,Typewriter
 UPG_TYPEWRITER_DESC,Автоматически генерирует очки репутации каждые несколько секунд,Automatically generates reputation points every few seconds
 UPG_TYPEWRITER_SPEED_NAME,Смазка механизмов,Mechanism Oil
-UPG_TYPEWRITER_SPEED_DESC,Уменьшает цикл печатной машинки на 3 секунды,Reduces the typewriter cycle by 3 seconds
+UPG_TYPEWRITER_SPEED_DESC,Увеличивает цикл печатной машинки на 3 секунды,Encrease the typewriter cycle by 3 seconds
 UPG_TYPEWRITER_YIELD_NAME,Хорошие чернила,Quality Ink
-UPG_TYPEWRITER_YIELD_DESC,Увеличивает базовый доход печатной машинки на 10%,Increases base typewriter income by 10%
+UPG_TYPEWRITER_YIELD_DESC,Увеличивает базовый доход печатной машинки на 30%,Increases base typewriter income by 30%
 UPG_PRINTING_PRESS_NAME,Типографский пресс,Printing Press
 UPG_PRINTING_PRESS_DESC,"Мощный станок, дает сразу 5 очков, но цикл занимает 20 секунд","A powerful press that grants 5 points at once, with a 20-second cycle"
 UPG_CENSOR_TRAY_NAME,Лоток цензора,Censor Tray
