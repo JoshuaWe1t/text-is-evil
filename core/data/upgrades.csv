@@ -16,4 +16,4 @@ censor_tray,Лоток цензора,tool,1250,1.0,1,unlock_feature,censor_tray
 censor_tray_autoload,Автосбор документов,upgrade,2000,1.0,1,unlock_feature,censor_tray_node,0.0,0.0,censor_tray_unlocked and reputation >= 1000,Открывает автосбор отредактированных объектов,res://assets/textures/ui/icons/censor_tray_autoload.png,depence
 censor_tray_value,Объем лотка цензора,upgrade,150,1.15,10,add_stat,censor_tray_capacity,3.0,0,censor_tray_unlocked,Увеличивает максимальную вместимость лотка цензора на 3 документа,res://assets/textures/ui/icons/censor_tray_value.png,depence
 censor_tray_bonus,Бонус обработки,multiplier,200,1.15,99,add_multiplier,censor_tray_income,0.15,0,censor_tray_unlocked,Увеличивает доход от лотка цензора на 15%,res://assets/textures/ui/icons/censor_tray_bonus.png,depence
-pencil,Карандаш со стеркой,tool,200,1.0,1,unlock_feature,pencil_node,0.0,0,reputation >= 100,Позволяет переписывать символы (ПКМ),res://assets/textures/ui/icons/pencil-tool.png,depence
+pencil,Карандаш со стеркой,tool,425,1.0,1,unlock_feature,pencil_node,0.0,0,reputation >= 250,Позволяет переписывать символы (ПКМ),res://assets/textures/ui/icons/pencil-tool.png,depence
