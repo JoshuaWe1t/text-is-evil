@@ -45,9 +45,13 @@ func get_tick_interval() -> float:
 
 
 func get_tick_reward() -> int:
-	var base_reward: float = float(GameManager.upgrades_db.get(TYPEWRITER_ID, {}).get("effect_value", 5.0))
+	var fallback_reward: float = float(GameManager.upgrades_db.get(TYPEWRITER_ID, {}).get("effect_value", 75.0))
+	var item_data: Dictionary = GameManager.objects_db.get(_current_item_id, {})
+	var base_reward: float = float(item_data.get("typewriter_reward", fallback_reward))
+	
 	var yield_lvl: int = GameManager.upgrades_levels.get(YIELD_UPGRADE_ID, 0)
-	var yield_bonus: float = float(GameManager.upgrades_db.get(YIELD_UPGRADE_ID, {}).get("effect_value", 0.05))
+	var yield_bonus: float = float(GameManager.upgrades_db.get(YIELD_UPGRADE_ID, {}).get("effect_value", 0.30))
+	
 	return int(round(base_reward * (1.0 + yield_lvl * yield_bonus)))
 
 
@@ -69,6 +73,7 @@ func insert_item(item: Control) -> bool:
 	item.global_position = right_pos
 
 	_start_carriage_animation(item, right_pos, left_pos)
+	AudioManager.start_loop(self, "typewriter_work", "Typewriter")
 
 	# Запускаем таймеры с актуальными параметрами из CSV
 	_work_timer.wait_time = get_work_duration()
@@ -100,6 +105,7 @@ func _on_tick() -> void:
 
 
 func _on_work_finished() -> void:
+	AudioManager.stop_loop(self)
 	_tick_timer.stop()
 
 	if _carriage_tween and _carriage_tween.is_valid():
