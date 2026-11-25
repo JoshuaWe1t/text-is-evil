@@ -22,6 +22,7 @@ EventBus="*res://core/autoload/EventBus.gd"
 CursorChange="*res://core/autoload/CursorChange.gd"
 GameConstant="*res://core/autoload/GameConstant.gd"
 LocalizationManager="*res://core/autoload/LocalizationManager.gd"
+AudioManager="*res://core/autoload/AudioManager.gd"
 
 [display]
 
