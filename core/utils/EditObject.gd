@@ -132,9 +132,11 @@ func _process_next_chars(is_rewrite: bool) -> void:
 			var chunk_len = c_idx - start_idx
 			
 			if is_rewrite:
+				AudioManager.play_sfx("pencil_write", "Pencil", 0.12)
 				var new_chunk = repl_text.substr(start_idx, chunk_len)
 				processed_bbcode[i] += "[color=#3a4a5e]" + new_chunk + "[/color]"
 			else:
+				AudioManager.play_sfx("eraser", "Eraser", 0.12)
 				var erased_chunk = og_text.substr(start_idx, chunk_len)
 				processed_bbcode[i] += "[color=transparent]" + erased_chunk + "[/color]"
 				
