@@ -6,10 +6,10 @@ uid="uid://cl8yuy3kc6nd3"
 
 [deps]
 
-files=["res://core/data/items.Объект.translation", "res://core/data/items.Мин. кол.translation", "res://core/data/items.Макс. кол.translation"]
+files=["res://core/data/items.Объект.translation", "res://core/data/items.Мин. кол.translation", "res://core/data/items.Макс. кол.translation", "res://core/data/items.shredder.translation", "res://core/data/items.typewriter.translation"]
 
 source_file="res://core/data/items.csv"
-dest_files=["res://core/data/items.Объект.translation", "res://core/data/items.Мин. кол.translation", "res://core/data/items.Макс. кол.translation"]
+dest_files=["res://core/data/items.Объект.translation", "res://core/data/items.Мин. кол.translation", "res://core/data/items.Макс. кол.translation", "res://core/data/items.shredder.translation", "res://core/data/items.typewriter.translation"]
 
 [params]
 
