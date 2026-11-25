@@ -66,7 +66,6 @@ func load_csv_data(file_path: String) -> Dictionary:
 
 func add_reputation(amount: int) -> void:
 	reputation += amount
-	print(reputation)
 	EventBus.reputation_changed.emit(reputation)
 
 
