@@ -1,5 +1,7 @@
 extends Node
 
+const SETTINGS_PATH := "user://settings.cfg"
+
 # Словарь всех звуков проекта (замените пути на ваши реальные файлы)
 const SOUNDS: Dictionary = {
 	"shredder_work": preload("res://assets/audio/sfx/shredder/paper_shredder_loop.wav"),
@@ -24,6 +26,28 @@ const CONFIGURABLE_BUSES: Array[String] = [
 
 # Храним активные зацикленные плееры: { instance_id_предмета: AudioStreamPlayer }
 var _active_loops: Dictionary = {}
+
+
+func _ready() -> void:
+	load_audio_settings()
+
+
+func save_audio_settings() -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_PATH)
+	cfg.set_value("audio", "Music", get_bus_volume("Music"))
+	cfg.set_value("audio", "SFX", get_bus_volume("SFX"))
+	cfg.save(SETTINGS_PATH)
+
+
+func load_audio_settings() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS_PATH) != OK:
+		return
+	if cfg.has_section_key("audio", "Music"):
+		set_bus_volume("Music", cfg.get_value("audio", "Music"))
+	if cfg.has_section_key("audio", "SFX"):
+		set_bus_volume("SFX", cfg.get_value("audio", "SFX"))
 
 
 func play_sfx(sound_key: String, bus_name: String = "SFX", pitch_jitter: float = 0.05) -> void:
