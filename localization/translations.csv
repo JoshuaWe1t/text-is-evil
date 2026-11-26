@@ -49,6 +49,7 @@ UI_CENSOR,Цензура,Censorship
 MENU_PLAY,Играть,Play
 MENU_CONTINUE,Продолжить,Continue
 MENU_SETTINGS,Настройки,Settings
+MENU_CREDITS,Титры,Credits
 MENU_QUIT,Выход,Quit
 MENU_RESUME,Вернуться в игру,Resume
 MENU_BACK,Назад,Back
