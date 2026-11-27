@@ -1,0 +1,148 @@
+[gd_scene load_steps=8 format=3 uid="uid://cvqoj4ogx6cl4"]
+
+[ext_resource type="Script" uid="uid://c8lxlyskhddww" path="res://scenes/menus/main_menu/main_menu.gd" id="1_flk2s"]
+[ext_resource type="Texture2D" uid="uid://cswtgoxavr6by" path="res://assets/textures/bg/menu.png" id="2_flk2s"]
+[ext_resource type="FontFile" uid="uid://cxh2boqjntodf" path="res://assets/fonts/CNRGN-Kolehiyo.ttf" id="3_gm7d7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.38, 0.27, 0.19, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.88, 0.78, 0.6, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.18, 0.165, 0.155, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.08, 0.07, 0.06, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+content_margin_left = 24.0
+content_margin_top = 14.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+bg_color = Color(0.28, 0.19, 0.13, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.75, 0.64, 0.48, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Theme" id="Theme_menu"]
+Button/colors/font_color = Color(0.88, 0.85, 0.8, 1)
+Button/colors/font_focus_color = Color(0.98, 0.95, 0.89, 1)
+Button/colors/font_hover_color = Color(0.98, 0.95, 0.89, 1)
+Button/colors/font_pressed_color = Color(0.85, 0.78, 0.68, 1)
+Button/font_sizes/font_size = 22
+Button/styles/focus = SubResource("StyleBoxFlat_hover")
+Button/styles/hover = SubResource("StyleBoxFlat_hover")
+Button/styles/normal = SubResource("StyleBoxFlat_normal")
+Button/styles/pressed = SubResource("StyleBoxFlat_pressed")
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_flk2s")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_flk2s")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -95.0
+offset_right = 130.0
+offset_bottom = 95.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_menu")
+theme_override_constants/separation = 16
+
+[node name="StartGame" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "MENU_PLAY"
+
+[node name="Settings" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "MENU_SETTINGS"
+
+[node name="Credits" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "MENU_CREDITS"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -30.0
+offset_right = 140.0
+offset_bottom = -7.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("3_gm7d7")
+text = "v0.1.0-demo"
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 129.0
+offset_right = 762.0
+offset_bottom = 244.0
+theme_override_colors/font_color = Color(0.34151098, 0.117546104, 0.11686102, 1)
+theme_override_fonts/font = ExtResource("3_gm7d7")
+theme_override_font_sizes/font_size = 86
+text = "NO MORE TEXT..."
+horizontal_alignment = 1
+vertical_alignment = 1
