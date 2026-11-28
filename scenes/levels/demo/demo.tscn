@@ -23,6 +23,10 @@ offset_right = 1280.0
 offset_bottom = 720.0
 texture = ExtResource("2_pv4jt")
 
+[node name="CensorRack" parent="." instance=ExtResource("2_jvntw")]
+offset_top = 77.0
+offset_bottom = 720.0
+
 [node name="Workplace" parent="." instance=ExtResource("1_5ib81")]
 offset_left = 236.0
 offset_top = 421.0
@@ -42,10 +46,6 @@ visible = false
 
 [node name="Newspaper" parent="ItemsLayer" instance=ExtResource("6_avhns")]
 visible = false
-
-[node name="CensorRack" parent="." instance=ExtResource("2_jvntw")]
-offset_top = 77.0
-offset_bottom = 720.0
 
 [node name="HUDLayer" type="CanvasLayer" parent="."]
 
