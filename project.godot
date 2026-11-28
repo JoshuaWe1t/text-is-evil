@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="text_is_evil"
+run/main_scene="uid://cvqoj4ogx6cl4"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -23,6 +24,7 @@ CursorChange="*res://core/autoload/CursorChange.gd"
 GameConstant="*res://core/autoload/GameConstant.gd"
 LocalizationManager="*res://core/autoload/LocalizationManager.gd"
 AudioManager="*res://core/autoload/AudioManager.gd"
+QuestManager="*res://core/autoload/QuestManager.gd"
 
 [display]
 
