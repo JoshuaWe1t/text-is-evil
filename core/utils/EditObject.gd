@@ -158,6 +158,12 @@ func _process_next_chars(is_rewrite: bool) -> void:
 		_shake()
 		GameManager.add_reputation(total_points_gained)
 		_spawn_floating_text(get_global_mouse_position(), total_points_gained)
+		
+		if is_rewrite:
+			EventBus.chars_rewritten.emit(total_processed_this_click)
+		else:
+			EventBus.chars_erased.emit(total_processed_this_click)
+			
 		return
 		
 	print("Все блоки текста на документе полностью отцензурированы!")
