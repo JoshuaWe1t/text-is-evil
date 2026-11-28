@@ -204,6 +204,7 @@ func _spawn_floating_text(spawn_pos: Vector2, points: int) -> void:
 
 func _input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("PAUSE"):
+		get_viewport().set_input_as_handled()
 		hide()
 		EventBus.closed_editing.emit()
 		if current_desk_item != null:
