@@ -39,6 +39,6 @@ func load_language() -> void:
 
 
 # Временная клавиша F2, чтобы тестировать смену языка до появления меню
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F2:
-		toggle_language()
+#func _unhandled_input(event: InputEvent) -> void:
+	#if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F2:
+		#toggle_language()
