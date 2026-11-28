@@ -67,6 +67,8 @@ CREDITS_ARTISTS,Художники,Artists
 CREDITS_MUSIC,Музыка,Music
 CREDITS_SFX,SFX эффекты,SFX
 CREDITS_SFX_DESC,"Создатели SFX","SFX creators"
+CREDITS_FONTS,"Шрифты и начертания","Fonts & Typefaces"
+CREDITS_FONTS_DESC,"Шрифты, начертания","Fonts & Typefaces"
 CREDITS,Титры,Credits
 SHOP_TITLE,Снабжение,Supply
 SHOP_TAB_UPGRADES,Улучшения,Upgrades
