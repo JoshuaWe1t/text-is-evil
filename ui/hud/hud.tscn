@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://cbc7h4mp8da7w"]
+
+[ext_resource type="PackedScene" uid="uid://c1krs25bs00jt" path="res://ui/components/Points/points.tscn" id="1_xmswo"]
+[ext_resource type="PackedScene" uid="uid://d0qhdgm6f36kg" path="res://ui/components/updates_journal/updates.tscn" id="2_4d6w6"]
+[ext_resource type="PackedScene" uid="uid://bsr4jgvk0lfqg" path="res://ui/components/shop_ui/shop_ui.tscn" id="3_e0nub"]
+[ext_resource type="PackedScene" uid="uid://b7u0ydg2nerc5" path="res://ui/components/quest_panel/quest_panel.tscn" id="4_w75iv"]
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Points" parent="." instance=ExtResource("1_xmswo")]
+layout_mode = 1
+
+[node name="Updates" parent="." node_paths=PackedStringArray("shop_ui") instance=ExtResource("2_4d6w6")]
+z_index = -1
+layout_mode = 1
+shop_ui = NodePath("../ShopUI")
+
+[node name="QuestPanel" parent="." instance=ExtResource("4_w75iv")]
+layout_mode = 1
+anchor_top = 0.22777778
+anchor_bottom = 0.27638888
+offset_left = -20.0
+offset_bottom = 32.0
+
+[node name="ShopUI" parent="." instance=ExtResource("3_e0nub")]
+z_index = 5
+layout_mode = 1
