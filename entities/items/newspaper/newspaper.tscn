@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://bl80hjighgm4y"]
+[gd_scene load_steps=4 format=3 uid="uid://bl80hjighgm4y"]
 
 [ext_resource type="Texture2D" uid="uid://dd14lf4uxqimh" path="res://entities/items/newspaper/sprites/newspaper.png" id="1_wpsf2"]
 [ext_resource type="Script" uid="uid://c1yy0thghqxp2" path="res://core/utils/EditObject.gd" id="2_uwamy"]
+[ext_resource type="FontFile" uid="uid://cxh2boqjntodf" path="res://assets/fonts/CNRGN-Kolehiyo.ttf" id="3_pmehh"]
 
 [node name="Newspaper" type="TextureRect" node_paths=PackedStringArray("text_blocks")]
 offset_right = 550.0
@@ -21,6 +22,7 @@ offset_right = 446.0
 offset_bottom = 132.0
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
+theme_override_fonts/normal_font = ExtResource("3_pmehh")
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
@@ -35,6 +37,7 @@ offset_right = 283.0
 offset_bottom = 356.0
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
+theme_override_fonts/normal_font = ExtResource("3_pmehh")
 theme_override_font_sizes/normal_font_size = 14
 bbcode_enabled = true
 text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
@@ -47,6 +50,7 @@ offset_right = 450.0
 offset_bottom = 355.0
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
+theme_override_fonts/normal_font = ExtResource("3_pmehh")
 theme_override_font_sizes/normal_font_size = 14
 bbcode_enabled = true
 text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"

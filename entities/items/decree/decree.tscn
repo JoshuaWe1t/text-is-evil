@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://dposssh1fdtad"]
+[gd_scene load_steps=4 format=3 uid="uid://dposssh1fdtad"]
 
 [ext_resource type="Texture2D" uid="uid://co1vgn0bfppys" path="res://entities/items/decree/sprites/decree.png" id="1_arslr"]
 [ext_resource type="Script" uid="uid://c1yy0thghqxp2" path="res://core/utils/EditObject.gd" id="2_0m1ym"]
+[ext_resource type="FontFile" uid="uid://cxh2boqjntodf" path="res://assets/fonts/CNRGN-Kolehiyo.ttf" id="3_hvrq0"]
 
 [node name="Decree" type="TextureRect" node_paths=PackedStringArray("text_blocks")]
 offset_right = 550.0
@@ -21,6 +22,7 @@ offset_right = 384.0
 offset_bottom = 114.0
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
+theme_override_fonts/normal_font = ExtResource("3_hvrq0")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
@@ -35,6 +37,7 @@ offset_right = 384.0
 offset_bottom = 313.0
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
+theme_override_fonts/normal_font = ExtResource("3_hvrq0")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"

@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://cb35f7ynbeduc"]
+[gd_scene load_steps=4 format=3 uid="uid://cb35f7ynbeduc"]
 
 [ext_resource type="Texture2D" uid="uid://bhyyh2s0kgq5s" path="res://entities/items/book/sprites/book.png" id="1_wh5p4"]
 [ext_resource type="Script" uid="uid://c1yy0thghqxp2" path="res://core/utils/EditObject.gd" id="2_f4ycg"]
+[ext_resource type="FontFile" uid="uid://cxh2boqjntodf" path="res://assets/fonts/CNRGN-Kolehiyo.ttf" id="3_qe5r2"]
 
 [node name="Book" type="TextureRect" node_paths=PackedStringArray("text_blocks")]
 offset_right = 550.0
@@ -21,6 +22,7 @@ offset_right = 262.0
 offset_bottom = 152.0
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
+theme_override_fonts/normal_font = ExtResource("3_qe5r2")
 theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
 text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
@@ -35,6 +37,7 @@ offset_right = 262.0
 offset_bottom = 326.0
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
+theme_override_fonts/normal_font = ExtResource("3_qe5r2")
 theme_override_font_sizes/normal_font_size = 14
 bbcode_enabled = true
 text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
@@ -47,6 +50,7 @@ offset_right = 442.0
 offset_bottom = 326.0
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
+theme_override_fonts/normal_font = ExtResource("3_qe5r2")
 theme_override_font_sizes/normal_font_size = 14
 bbcode_enabled = true
 text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
