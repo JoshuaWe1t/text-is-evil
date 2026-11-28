@@ -82,6 +82,7 @@ func _on_shred_finished(item: Control) -> void:
 
 	var reward: int = get_reputation_reward(finished_item_id)
 	GameManager.add_reputation(reward)
+	EventBus.item_shredded.emit(finished_item_id)
 	_spawn_floating_text(global_position, reward)
 
 
