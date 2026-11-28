@@ -351,7 +351,6 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="SpritesCard" type="PanelContainer" parent="OuterMargin/MainPanel/InnerMargin/MainVBox/BottomRow"]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel_card")
@@ -364,7 +363,7 @@ theme_override_constants/separation = 8
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.88, 0.74, 1)
 theme_override_font_sizes/font_size = 20
-text = "CREDITS_MUSIC"
+text = "CREDITS_FONTS"
 horizontal_alignment = 1
 
 [node name="Sep" type="HSeparator" parent="OuterMargin/MainPanel/InnerMargin/MainVBox/BottomRow/SpritesCard/VBox"]
@@ -384,7 +383,7 @@ theme_override_constants/separation = 6
 [node name="Entry1" type="Label" parent="OuterMargin/MainPanel/InnerMargin/MainVBox/BottomRow/SpritesCard/VBox/Scroll/List"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.94, 0.9, 1)
-text = "Основные спрайты и фоны — Имя автора"
+text = "\"cnrgn ARMY\" by Brylle Conrad Co"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -392,7 +391,7 @@ autowrap_mode = 3
 layout_mode = 2
 theme_override_colors/font_color = Color(0.82, 0.76, 0.67, 1)
 theme_override_font_sizes/font_size = 15
-text = "Иконки и предметы — Имя автора / Источник"
+text = "CREDITS_FONTS_DESC"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -430,12 +429,12 @@ theme_override_constants/separation = 6
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.94, 0.9, 1)
 theme_override_fonts/font = ExtResource("3_ei0p5")
-text = "pencil_start by sseletskyy
-paper-shredder-door-slam-slight-ring-1 by djtiii
-paper-shredder-start-run-stop-munch-paper-various-nearby-roomy-office by kyles
-pencil-marking by wjgibson
-typewriters-noises by sebiscuit3
-toy-electronic-typewriter-return-lever by sprinklecipher"
+text = "sseletskyy
+djtiii
+kyles
+wjgibson
+sebiscuit3
+sprinklecipher"
 horizontal_alignment = 1
 autowrap_mode = 3
 
