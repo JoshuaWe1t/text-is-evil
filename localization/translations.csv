@@ -58,9 +58,65 @@ SETTINGS_VOLUME_MASTER,Общая громкость,Master Volume
 SETTINGS_VOLUME_SFX,Звуки,Sound Effects
 SETTINGS_VOLUME_MUSIC,Музыка,Music
 SETTINGS_FULLSCREEN,Полный экран,Fullscreen
+SETTINGS_ERASER_SKIN,Внешний вид ластика,Eraser skin
+SETTINGS_PENCIL_SKIN,Внешний вид карандаша,Pencil skin
+SETTINGS_TITLE,Настройки,Settings
+CREDITS_DEVELOPERS,Разработчики,Developers
+CREDITS_DEVS_DESC,"Идея, геймдизайн, программирование","Idea, game design and programming"
+CREDITS_ARTISTS,Художники,Artists
+CREDITS_MUSIC,Музыка,Music
+CREDITS_SFX,SFX эффекты,SFX
+CREDITS_SFX_DESC,"Создатели SFX","SFX creators"
+CREDITS,Титры,Credits
 SHOP_TITLE,Снабжение,Supply
 SHOP_TAB_UPGRADES,Улучшения,Upgrades
 SHOP_TAB_ITEMS,Предметы,Items
 SHOP_REPUTATION,Репутация: %s,Reputation: %s
 RACK_PRICE,Цена: %d,Price: %d
 RACK_UNAVAILABLE,Недоступно,Unavailable
+SKIN_ERASER_DEFAULT,Ластик,Eraser
+SKIN_ERASER_PINK,Розовый ластик,Pink eraser
+SKIN_PENCIL_DEFAULT,Карандаш,Pencil
+SKIN_PENCIL_YELLOW,Желтый карандаш,Yellow pencil
+QUESTS_TITLE,Задания,Quests
+QUEST_REWARD,Награда: +%d реп.,Reward: +%d rep.
+QUEST_TRASH_TITLE,Чистый стол,Clean Desk
+QUEST_TRASH_DESC,Купите мусорное ведро,Buy the Trash Bin
+QUEST_ERASE_1_TITLE,Первая правка,First Edit
+QUEST_ERASE_1_DESC,Сотрите 50 символов,Erase 50 characters
+QUEST_CLICK_AREA_TITLE,Шире замах,Wider Sweep
+QUEST_CLICK_AREA_DESC,Купите улучшение «Объем цензуры»,Buy the Censorship Area upgrade
+QUEST_SHREDDER_TITLE,Утилизация,Disposal
+QUEST_SHREDDER_DESC,Купите шредер,Buy the Shredder
+QUEST_SHRED_DOCS_TITLE,В труху,Shredded
+QUEST_SHRED_DOCS_DESC,Уничтожьте в шредере 3 документа,Shred 3 documents
+QUEST_PENCIL_TITLE,Новое слово,New Word
+QUEST_PENCIL_DESC,Купите карандаш со стеркой,Buy the Eraser Pencil
+QUEST_REWRITE_1_TITLE,Редактура,Rewriting
+QUEST_REWRITE_1_DESC,Перепишите 100 символов,Rewrite 100 characters
+QUEST_CENSOR_TRAY_TITLE,Порядок на столе,Desk Order
+QUEST_CENSOR_TRAY_DESC,Купите лоток цензора,Buy the Censor Tray
+QUEST_TYPEWRITER_TITLE,Автоматизация,Automation
+QUEST_TYPEWRITER_DESC,Купите печатную машинку,Buy the Typewriter
+QUEST_DECREE_SHELF_TITLE,Государственная важность,Matters of State
+QUEST_DECREE_SHELF_DESC,Купите полку с указами,Buy the Decree Shelf
+QUEST_NEWSPAPER_SHELF_TITLE,Свежая пресса,Fresh Press
+QUEST_NEWSPAPER_SHELF_DESC,Купите полку с газетами,Buy the Newspaper Shelf
+QUEST_BOOK_SHELF_TITLE,Библиотека цензора,Censor's Library
+QUEST_BOOK_SHELF_DESC,Купите полку с книгами,Buy the Book Shelf
+QUEST_ERASE_2_TITLE,Чистый лист,Clean Slate
+QUEST_ERASE_2_DESC,Сотрите 250 символов,Erase 250 characters
+QUEST_ERASE_3_TITLE,Строгий редактор,Strict Editor
+QUEST_ERASE_3_DESC,Сотрите 750 символов,Erase 750 characters
+QUEST_ERASE_4_TITLE,Тотальная зачистка,Total Redaction
+QUEST_ERASE_4_DESC,Сотрите 2000 символов,Erase 2000 characters
+QUEST_ERASE_5_TITLE,Мастер ластика,Master of the Eraser
+QUEST_ERASE_5_DESC,Сотрите 5000 символов,Erase 5000 characters
+QUEST_REWRITE_2_TITLE,Правильная формулировка,Proper Wording
+QUEST_REWRITE_2_DESC,Перепишите 400 символов,Rewrite 400 characters
+QUEST_REWRITE_3_TITLE,Мастер пера,Master of the Pen
+QUEST_REWRITE_3_DESC,Перепишите 1000 символов,Rewrite 1000 characters
+QUEST_REWRITE_4_TITLE,Новая история,New History
+QUEST_REWRITE_4_DESC,Перепишите 2500 символов,Rewrite 2500 characters
+QUEST_REWRITE_5_TITLE,Главный редактор,Chief Editor
+QUEST_REWRITE_5_DESC,Перепишите 6000 символов,Rewrite 6000 characters
