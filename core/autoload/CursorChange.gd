@@ -13,6 +13,12 @@ var eraser_skins: Array[Dictionary] = [
 		"cursor": preload("res://assets/textures/ui/cursor/mouse-1.png"),
 		"preview": preload("res://assets/textures/ui/cursor/mouse-1.png"),
 	},
+	{
+		"id": "pink",
+		"name_key": "SKIN_ERASER_PINK",
+		"cursor": preload("res://assets/textures/ui/cursor/cursors2.png"),
+		"preview": preload("res://assets/textures/ui/cursor/cursors2.png"),
+	},
 ]
 
 
@@ -23,6 +29,13 @@ var pencil_skins: Array[Dictionary] = [
 		"eraser_cursor": preload("res://assets/textures/ui/cursor/pencil-eraser.png"),
 		"grif_cursor": preload("res://assets/textures/ui/cursor/pencil-grif.png"),
 		"preview": preload("res://assets/textures/ui/cursor/pencil-grif.png"),
+	},
+	{
+		"id": "yellow",
+		"name_key": "SKIN_PENCIL_YELLOW",
+		"eraser_cursor": preload("res://assets/textures/ui/cursor/pencil-eraser2.png"),
+		"grif_cursor": preload("res://assets/textures/ui/cursor/pencil-grif2.png"),
+		"preview": preload("res://assets/textures/ui/cursor/pencil-grif2.png"),
 	},
 ]
 
