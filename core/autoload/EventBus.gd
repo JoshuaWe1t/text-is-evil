@@ -35,3 +35,19 @@ signal edit_tool_mode_changed(mode: String) # "erase" или "rewrite"
 
 @warning_ignore("unused_signal")
 signal item_edited(item_node: Node)
+
+
+@warning_ignore("unused_signal")
+signal chars_erased(amount: int)
+
+@warning_ignore("unused_signal")
+signal chars_rewritten(amount: int)
+
+@warning_ignore("unused_signal")
+signal item_shredded(item_id: String)
+
+@warning_ignore("unused_signal")
+signal quests_updated
+
+@warning_ignore("unused_signal")
+signal quest_completed(quest_data: Dictionary)
