@@ -1,0 +1,110 @@
+[gd_scene load_steps=8 format=3 uid="uid://b7u0ydg2nerc5"]
+
+[ext_resource type="Script" uid="uid://cdbimqqsa4456" path="res://ui/components/quest_panel/quest_panel.gd" id="1_pf1dg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.14, 0.13, 0.13, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.06, 0.06, 0.06, 1)
+corner_radius_top_left = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0.1, 0.09, 0.09, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.06, 0.06, 0.06, 1)
+corner_radius_top_left = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.22, 0.21, 0.2, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.83, 0.77, 0.62, 1)
+corner_radius_top_left = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.14, 0.13, 0.13, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.06, 0.06, 0.06, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_sep"]
+color = Color(0.07, 0.07, 0.07, 1)
+thickness = 2
+
+[node name="QuestPanel" type="HBoxContainer"]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.08888889
+anchor_right = 1.0
+anchor_bottom = 0.08888889
+offset_left = -288.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 0
+script = ExtResource("1_pf1dg")
+metadata/_edit_use_anchors_ = true
+
+[node name="ToggleButton" type="Button" parent="."]
+custom_minimum_size = Vector2(28, 44)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = ">"
+
+[node name="ContentPanel" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="ContentPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ContentPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderLabel" type="Label" parent="ContentPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+text = "QUESTS_TITLE"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="ContentPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_sep")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ContentPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="QuestsContainer" type="VBoxContainer" parent="ContentPanel/MarginContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
