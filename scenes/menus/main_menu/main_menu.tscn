@@ -130,7 +130,7 @@ offset_top = -23.0
 offset_right = 128.0
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("3_gm7d7")
-text = "v0.1.0-demo"
+text = "v0.1.1-demo"
 vertical_alignment = 1
 
 [node name="Title" type="Label" parent="."]
