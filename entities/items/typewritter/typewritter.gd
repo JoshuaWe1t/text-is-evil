@@ -121,6 +121,7 @@ func _on_work_finished() -> void:
 	is_busy = false
 
 	EventBus.document_fully_censored.emit(finished_id)
+	EventBus.item_typed.emit(finished_id)
 
 
 func _spawn_floating_text(spawn_pos: Vector2, points: int) -> void:

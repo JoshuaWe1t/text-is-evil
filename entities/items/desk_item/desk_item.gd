@@ -95,6 +95,7 @@ func _gui_input(event: InputEvent) -> void:
 			else:
 				for overlapping_area in area_2d.get_overlapping_areas():
 					if overlapping_area.is_in_group("trash_can"):
+						EventBus.item_trashed.emit(item_id)
 						queue_free()
 						return
 					elif overlapping_area.is_in_group("shredder"):

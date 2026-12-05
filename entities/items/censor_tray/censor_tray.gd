@@ -49,7 +49,6 @@ func get_bonus_multiplier() -> float:
 
 
 func _get_item_base_reward(item: Node) -> float:
-	# Если в items.csv задана награда (например, tray_reward или base_reward), берем её; иначе константу
 	var item_data: Dictionary = GameManager.objects_db.get(item.item_id, {})
 	if item_data.has("tray_reward"):
 		return float(item_data["tray_reward"])
@@ -77,6 +76,7 @@ func insert_item(item: Node) -> bool:
 		item.put_in_tray()
 		
 	stored_items.append(item)
+	EventBus.item_placed_in_tray.emit(item.item_id)
 	var stack_index: int = stored_items.size() - 1
 	
 	# Плавно переносим документ в стопку на Marker2D

@@ -51,3 +51,12 @@ signal quests_updated
 
 @warning_ignore("unused_signal")
 signal quest_completed(quest_data: Dictionary)
+
+@warning_ignore("unused_signal")
+signal item_placed_in_tray(item_id: String)
+
+@warning_ignore("unused_signal")
+signal item_typed(item_id: String)
+
+@warning_ignore("unused_signal")
+signal item_trashed(item_id: String)

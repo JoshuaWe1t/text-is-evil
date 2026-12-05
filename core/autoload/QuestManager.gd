@@ -1,7 +1,7 @@
 extends Node
 
 const QUESTS_PATH := "res://core/data/quests.csv"
-const MAX_VISIBLE_QUESTS := 3
+const MAX_VISIBLE_QUESTS := 6
 
 var quests_db: Dictionary = {}        # id -> Dictionary с данными из CSV
 var quests_order: Array[String] = []  # порядок строк из файла
@@ -53,6 +53,10 @@ func _connect_signals() -> void:
 	EventBus.item_shredded.connect(_on_item_shredded)
 	EventBus.document_fully_censored.connect(_on_document_censored)
 	EventBus.reputation_changed.connect(_on_reputation_changed)
+	EventBus.item_requested.connect(_on_item_requested)
+	EventBus.item_placed_in_tray.connect(_on_item_placed_in_tray)
+	EventBus.item_typed.connect(_on_item_typed)
+	EventBus.item_trashed.connect(_on_item_trashed)
 
 
 func _refresh_available_quests() -> void:
@@ -161,6 +165,22 @@ func _on_document_censored(item_id: String) -> void:
 
 func _on_reputation_changed(new_value: int) -> void:
 	_add_progress("reach_reputation", "any", new_value, true)
+
+
+func _on_item_requested(item_id: String) -> void:
+	_add_progress("take_item", item_id, 1)
+
+
+func _on_item_placed_in_tray(item_id: String) -> void:
+	_add_progress("tray_item", item_id, 1)
+
+
+func _on_item_typed(item_id: String) -> void:
+	_add_progress("typewriter_item", item_id, 1)
+
+
+func _on_item_trashed(item_id: String) -> void:
+	_add_progress("trash_item", item_id, 1)
 
 
 # --- Хелпер для UI ---

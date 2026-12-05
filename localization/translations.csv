@@ -122,3 +122,55 @@ QUEST_REWRITE_4_TITLE,Новая история,New History
 QUEST_REWRITE_4_DESC,Перепишите 2500 символов,Rewrite 2500 characters
 QUEST_REWRITE_5_TITLE,Главный редактор,Chief Editor
 QUEST_REWRITE_5_DESC,Перепишите 6000 символов,Rewrite 6000 characters
+QUEST_TAKE_BULLETIN_TITLE,Начало смены,Start of Shift
+QUEST_TAKE_BULLETIN_DESC,Возьмите бюллетень с полки,Take a bulletin from the shelf
+QUEST_FIRST_STROKE_TITLE,Первый штрих,First Stroke
+QUEST_FIRST_STROKE_DESC,Сотрите 2 символа из документа,Erase 2 characters from a document
+QUEST_TAKE_DECREE_TITLE,Особый документ,Special Document
+QUEST_TAKE_DECREE_DESC,Возьмите указ с полки,Take a decree from the shelf
+QUEST_TAKE_NEWSPAPER_TITLE,Утренний выпуск,Morning Edition
+QUEST_TAKE_NEWSPAPER_DESC,Возьмите газету с полки,Take a newspaper from the shelf
+QUEST_TAKE_BOOK_TITLE,Толстый переплет,Heavy Volume
+QUEST_TAKE_BOOK_DESC,Возьмите книгу с полки,Take a book from the shelf
+QUEST_CHAR_WEIGHT_TITLE,Ценный труд,Valuable Work
+QUEST_CHAR_WEIGHT_DESC,Купите улучшение «Вес символа»,Buy the Character Weight upgrade
+QUEST_SHREDDER_SPEED_TITLE,Быстрее лезвия,Faster Blades
+QUEST_SHREDDER_SPEED_DESC,Купите улучшение «Мотор шредера»,Buy the Shredder Motor upgrade
+QUEST_SHREDDER_YIELD_TITLE,Мелкая нарезка,Fine Cut
+QUEST_SHREDDER_YIELD_DESC,Купите улучшение «Качество резки»,Buy the Cutting Quality upgrade
+QUEST_SHRED_DOCS_2_TITLE,Бумажная пыль,Paper Dust
+QUEST_SHRED_DOCS_2_DESC,Уничтожьте в шредере 10 документов,Shred 10 documents
+QUEST_SHREDDER_2_TITLE,Двойная мощность,Double Power
+QUEST_SHREDDER_2_DESC,Купите второй шредер,Buy a second Shredder
+QUEST_SHRED_DOCS_3_TITLE,Конвейер утилизации,Disposal Line
+QUEST_SHRED_DOCS_3_DESC,Уничтожьте в шредере 25 документов,Shred 25 documents
+QUEST_SHREDDER_3_TITLE,Полный парк шредеров,Full Shredder Fleet
+QUEST_SHREDDER_3_DESC,Купите третий шредер,Buy a third Shredder
+QUEST_TRAY_DOCS_1_TITLE,Первая стопка,First Stack
+QUEST_TRAY_DOCS_1_DESC,Поместите в лоток цензора 3 документа,Place 3 documents in the Censor Tray
+QUEST_TRAY_VALUE_TITLE,Глубокий лоток,Deep Tray
+QUEST_TRAY_VALUE_DESC,Купите улучшение «Объем лотка цензора»,Buy the Tray Capacity upgrade
+QUEST_TRAY_BONUS_TITLE,Премия за порядок,Order Bonus
+QUEST_TRAY_BONUS_DESC,Купите улучшение «Бонус обработки»,Buy the Processing Bonus upgrade
+QUEST_TRAY_AUTOLOAD_TITLE,Без лишних движений,Hands-Free
+QUEST_TRAY_AUTOLOAD_DESC,Купите улучшение «Автосбор документов»,Buy the Auto-Collect upgrade
+QUEST_TRAY_DOCS_2_TITLE,Архивный поток,Archive Flow
+QUEST_TRAY_DOCS_2_DESC,Поместите в лоток цензора 15 документов,Place 15 documents in the Censor Tray
+QUEST_TYPE_DOCS_1_TITLE,Проба клавиш,Key Test
+QUEST_TYPE_DOCS_1_DESC,Обработайте на печатной машинке 3 документа,Process 3 documents on the Typewriter
+QUEST_TYPEWRITER_YIELD_TITLE,Четкий шрифт,Crisp Font
+QUEST_TYPEWRITER_YIELD_DESC,Купите улучшение «Хорошие чернила»,Buy the Quality Ink upgrade
+QUEST_TYPEWRITER_SPEED_TITLE,Плавный ход,Smooth Action
+QUEST_TYPEWRITER_SPEED_DESC,Купите улучшение «Смазка механизмов»,Buy the Mechanism Oil upgrade
+QUEST_TYPE_DOCS_2_TITLE,Машинописное бюро,Typing Pool
+QUEST_TYPE_DOCS_2_DESC,Обработайте на печатной машинке 10 документов,Process 10 documents on the Typewriter
+QUEST_TYPEWRITER_2_TITLE,Расширение штата,Expanding the Office
+QUEST_TYPEWRITER_2_DESC,Купите вторую печатную машинку,Buy a second Typewriter
+QUEST_TYPE_DOCS_3_TITLE,Бесперебойная печать,Non-Stop Typing
+QUEST_TYPE_DOCS_3_DESC,Обработайте на печатной машинке 25 документов,Process 25 documents on the Typewriter
+QUEST_TYPEWRITER_3_TITLE,Типография на столе,Desk Press
+QUEST_TYPEWRITER_3_DESC,Купите третью печатную машинку,Buy a third Typewriter
+QUEST_TRASH_DOCS_1_TITLE,Первый выброс,First Discard
+QUEST_TRASH_DOCS_1_DESC,Выбросьте 1 документ в мусорное ведро,Discard 1 document in the Trash Bin
+QUEST_TRASH_DOCS_2_TITLE,Генеральная уборка,Spring Cleaning
+QUEST_TRASH_DOCS_2_DESC,Выбросьте 5 документов в мусорное ведро,Discard 5 documents in the Trash Bin
